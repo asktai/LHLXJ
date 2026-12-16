@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>老皇历 · 技能包下载</title>
+<style>
+  :root{--bg:#F9EDEE;--card:#F6DDE3;--ink:#2E4A3D;--muted:#6E8378;--accent:#B2455E;--line:#E7C9D1;--cream:#FFF9F0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+       padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+  header{background:#2E4A3D;color:#E4F6E9;padding:28px 20px 24px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;
+       background:linear-gradient(90deg,transparent,#8FBF9E 20%,#8FBF9E 80%,transparent);opacity:.45}
+  .seal{display:inline-block;width:34px;height:34px;line-height:34px;text-align:center;border-radius:6px;
+       background:#B2455E;color:#FFF9F0;font-size:19px;font-weight:600;vertical-align:middle;margin-right:10px}
+  header h1{display:inline;font-size:19px;font-weight:600;letter-spacing:.5px;vertical-align:middle;margin:0}
+  header p{margin:12px 0 0;font-size:13px;color:#A9CDB4;letter-spacing:.3px}
+  .tip{margin:14px 12px 0;padding:11px 14px;background:#FFF4E0;border:1px solid #F0D9A8;border-radius:10px;
+       font-size:13.5px;line-height:1.65;color:#7A5B18}
+  .tip b{color:#8B4A12}
+  .tip.wx{background:#FFF0D6;border:1.5px solid #E8A33C}
+  .tip.ok{background:#F0F7F1;border:1px solid #C6DFC9;color:#3E6B4C}
+  .tip.ok b{color:#2E4A3D}
+  .copy{display:block;width:100%;margin-top:10px;padding:10px 0;border:0;border-radius:8px;
+        background:#B2455E;color:#FFF9F0;font-size:14px;font-weight:600;letter-spacing:.4px;
+        font-family:inherit;cursor:pointer}
+  .copy:active{opacity:.82}
+  .copy[disabled]{opacity:.65}
+  .copy[hidden]{display:none}
+  .list{padding:12px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin-bottom:11px}
+  .item h2{margin:0;font-size:16.5px;font-weight:600;letter-spacing:.3px}
+  .item .meta{margin:5px 0 12px;font-size:12.5px;color:var(--muted);letter-spacing:.2px}
+  .item .meta em{font-style:normal;color:#8A6A72}
+  .btn{display:block;text-align:center;padding:11px 0;border-radius:9px;background:var(--accent);color:var(--cream);
+       text-decoration:none;font-size:15px;font-weight:600;letter-spacing:.5px;border:0;
+       box-shadow:0 1px 0 rgba(0,0,0,.08)}
+  .btn:active{opacity:.82}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);box-shadow:none;font-weight:500}
+  footer{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.4px;margin-top:18px;line-height:1.9}
+  footer span{opacity:.75}
+  .steps{margin:16px 12px 0;font-size:13px;color:var(--muted);line-height:1.85}
+  .steps b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="seal">歷</span><h1>老皇历 · 技能包</h1>
+  <p>御用协纪辨方版 · 选一个装进你的工具</p>
+</header>
+
+<div class="tip" id="tip">
+  <span id="tipText"><b>微信里点下载没反应？</b><br>
+  点右上角 <b>···</b> → <b>在浏览器打开</b>，再点下载按钮。</span>
+  <button class="copy" id="copyBtn" hidden>复制本页链接</button>
+</div>
+
+<div class="list">
+
+  <div class="item">
+    <h2>装进 WorkBuddy</h2>
+    <p class="meta"><em>.skill</em> 包 · 约 252 KB · 推荐</p>
+    <a class="btn" href="laohuangli-latest.skill" download>下载 .skill</a>
+  </div>
+
+  <div class="item">
+    <h2>通用版（解压即用）</h2>
+    <p class="meta"><em>.zip</em> 包 · 约 252 KB · 不挑工具</p>
+    <a class="btn" href="laohuangli-latest-universal.zip" download>下载 通用版 .zip</a>
+  </div>
+
+  <div class="item">
+    <h2>原生 zip</h2>
+    <p class="meta"><em>.zip</em> 包 · 约 252 KB · 与 .skill 同内容，仅打包方式不同</p>
+    <a class="btn ghost" href="laohuangli-latest-native.zip" download>下载 原生 .zip</a>
+  </div>
+
+</div>
+
+<div class="steps">
+  <b>装进 WorkBuddy：</b>下载后双击 .skill 文件，按提示安装即可。<br>
+  <b>通用版：</b>解压后进目录，先看里面的使用说明。
+</div>
+
+<footer>
+  v1.8.7 · 2026-12-14<br>
+  <span>本页地址固定，换版本不换链接</span>
+</footer>
+
+<script>
+(function(){
+  var isWx=/MicroMessenger/i.test(navigator.userAgent);
+  var tip=document.getElementById('tip');
+  var txt=document.getElementById('tipText');
+  var btn=document.getElementById('copyBtn');
+  if(isWx){
+    tip.className='tip wx';
+    txt.innerHTML='<b>现在在微信里，点下载不会有反应。</b><br>请点右上角 <b>···</b> → <b>在浏览器打开</b>，再点下面的下载按钮。<br>（打不开也可以复制本页链接，粘到浏览器地址栏）';
+    btn.hidden=false;
+  }else{
+    tip.className='tip ok';
+    txt.innerHTML='<b>直接用下面的按钮下载即可。</b>';
+  }
+  function done(){
+    btn.textContent='已复制，去浏览器粘贴打开';
+    btn.disabled=true;
+    setTimeout(function(){ btn.textContent='复制本页链接'; btn.disabled=false; },4000);
+  }
+  function fallback(){
+    var t=document.createElement('textarea');
+    t.value=location.href; t.style.position='fixed'; t.style.opacity='0';
+    document.body.appendChild(t); t.select();
+    try{ document.execCommand('copy'); done(); }
+    catch(e){ btn.textContent='请长按本页地址复制'; }
+    document.body.removeChild(t);
+  }
+  btn.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(location.href).then(done).catch(fallback);
+    }else{ fallback(); }
+  });
+})();
+</script>
+<script>
+/* 轻量统计：页面打开 + 下载点击。SDK 异步加载，任何失败都不影响下载。 */
+(function(){
+  var ENDPOINT='https://laohuangli-69899.app.workbuddy.host';
+  var PK='wbpk_1j9GDi0V8Io1VPJggQsWu0_sYVNlMAzbNMqlUFdlklWk874BDXzR5HG';
+  var pending=[], cloud=null;
+  function send(ev){
+    try{
+      if(!cloud) return false;
+      cloud.database.from('stats_events').insert({event:ev}).then(function(){},function(){});
+      return true;
+    }catch(e){ return false; }
+  }
+  function track(ev){
+    if(send(ev)) return;
+    pending.push(ev);
+    if(pending.length>20) pending.shift();
+  }
+  function boot(){
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+    s.async=true;
+    s.onload=function(){
+      try{
+        var W=window.WorkBuddyCloud;
+        if(!W||!W.createWorkBuddyCloud) return;
+        cloud=W.createWorkBuddyCloud({endpoint:ENDPOINT,publishableKey:PK});
+        var q=pending; pending=[];
+        for(var i=0;i<q.length;i++) send(q[i]);
+      }catch(e){}
+    };
+    s.onerror=function(){};
+    document.head.appendChild(s);
+  }
+  track('page_view');
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a.btn'):null;
+    if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('.skill')>-1) track('dl_skill');
+    else if(h.indexOf('universal')>-1) track('dl_universal');
+    else if(h.indexOf('native')>-1) track('dl_native');
+  },true);
+  if(document.readyState==='complete') boot();
+  else window.addEventListener('load',boot);
+})();
+</script>
+</body>
+</html>
